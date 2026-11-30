@@ -1,0 +1,54 @@
+# Creates one Discussion (category Ideas, label proposal) per file in roadmap-import/approved/, once.
+# A file is approved by moving it there in a pull request; the title is how "once" is decided, so a
+# rerun creates nothing twice. Merging the drafts in roadmap-import/draft/ does not run this.
+name: Import approved ideas
+
+on:
+  push:
+    branches: [main]
+    paths: ["roadmap-import/approved/**"]
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const dir = 'roadmap-import/approved';
+            const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort();
+            const { owner, repo } = context.repo;
+            const info = await github.graphql(`query($o:String!,$r:String!){repository(owner:$o,name:$r){
+              id
+              discussionCategories(first:25){nodes{id name}}
+              labels(first:100){nodes{id name}}
+              discussions(first:100,orderBy:{field:CREATED_AT,direction:DESC}){nodes{title}}
+            }}`, { o: owner, r: repo });
+            const r = info.repository;
+            const existing = new Set(r.discussions.nodes.map(d => d.title));
+            for (const f of files) {
+              const text = fs.readFileSync(`${dir}/${f}`, 'utf8');
+              const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+              if (!m) throw new Error(`${f}: no front matter`);
+              const meta = Object.fromEntries(m[1].split('\n').map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
+              const title = meta.title.replace(/^"|"$/g, '');
+              if (existing.has(title)) { core.info(`${f}: exists, skipped`); continue; }
+              const category = r.discussionCategories.nodes.find(c => c.name === meta.category);
+              if (!category) throw new Error(`${f}: no category ${meta.category}`);
+              const created = await github.graphql(`mutation($r:ID!,$c:ID!,$t:String!,$b:String!){
+                createDiscussion(input:{repositoryId:$r,categoryId:$c,title:$t,body:$b}){discussion{id url}}}`,
+                { r: r.id, c: category.id, t: title, b: m[2].trim() });
+              const wanted = meta.labels.replace(/[\[\]]/g, '').split(',').map(s => s.trim()).filter(Boolean);
+              const ids = wanted.map(n => (r.labels.nodes.find(l => l.name === n) || {}).id).filter(Boolean);
+              if (ids.length) {
+                await github.graphql(`mutation($i:ID!,$l:[ID!]!){addLabelsToLabelable(input:{labelableId:$i,labelIds:$l}){clientMutationId}}`,
+                  { i: created.createDiscussion.discussion.id, l: ids });
+              }
+              core.info(`${f}: ${created.createDiscussion.discussion.url}`);
+            }

@@ -1,0 +1,16 @@
+# Files that become public (decisions, roadmap ideas) are checked for placeholders and internal details.
+name: Check public files
+
+on:
+  pull_request:
+    paths: ["decisions/**", "roadmap-import/**", ".github/scripts/check-public.sh"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: .github/scripts/check-public.sh decisions roadmap-import
