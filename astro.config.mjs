@@ -64,6 +64,14 @@ export default defineConfig({
           autogenerate: { directory: "community" },
         },
         {
+          label: "Changelog",
+          translations: {
+            tr: "Değişiklik günlüğü",
+            ru: "Список изменений",
+          },
+          autogenerate: { directory: "changelog" },
+        },
+        {
           label: "Projects",
           translations: {
             tr: "Projeler",
