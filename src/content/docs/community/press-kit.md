@@ -42,15 +42,22 @@ Boilerplate (copy and paste):
 
 ## Brand assets
 
-Shown for reference. Downloading or using any asset still requires permission (see the top of this page).
+Viewing is fine; using any asset, downloading it included, needs permission (see the top of this page).
 
 ### Logo
 
 The icon mark comes in a matched pair, one variant per background.
 
-| Light icon, for dark backgrounds | Dark icon, for light and white backgrounds |
-| --- | --- |
-| <img src="/press/logo-mark-on-dark.svg" alt="King of Gores icon, light version for dark backgrounds" width="56" height="56" style="background:#1d1d1b;padding:1rem;border-radius:0.5rem"> | <img src="/press/logo-mark-on-light.svg" alt="King of Gores icon, dark version for light backgrounds" width="56" height="56" style="background:#ffffff;padding:1rem;border-radius:0.5rem"> |
+<div class="press-logos">
+  <figure>
+    <div class="press-logo press-logo-on-dark"><img src="/press/logo-mark-on-dark.svg" alt="King of Gores icon, light version for dark backgrounds" width="56" height="56"></div>
+    <figcaption>Light icon, for dark backgrounds</figcaption>
+  </figure>
+  <figure>
+    <div class="press-logo press-logo-on-light"><img src="/press/logo-mark-on-light.svg" alt="King of Gores icon, dark version for light backgrounds" width="56" height="56"></div>
+    <figcaption>Dark icon, for light and white backgrounds</figcaption>
+  </figure>
+</div>
 
 Keep clear space around the mark. Do not recolor, stretch, rotate or add effects, and do not imply endorsement.
 
