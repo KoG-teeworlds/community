@@ -9,6 +9,12 @@ import rehypeKatex from "rehype-katex";
 // https://astro.build/config
 export default defineConfig({
   site: "https://community.kog.tw",
+  redirects: {
+    "/community/governance": "/community/about/",
+    "/community/project_charter": "/community/about/",
+    "/community/voting": "/community/decisions/",
+    "/blog/community-documentation": "/blog/",
+  },
   vite: {
     build: {
       modulePreload: true,

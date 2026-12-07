@@ -3,7 +3,7 @@ title: "Overview"
 description: ""
 ---
 
-Our open-source governance model supports a wide array of projects that are making an impact in different sectors of the community. Below is a list of key projects, with brief descriptions of their goals and their technology stack.
+Below is a list of key community projects, with brief descriptions of their goals and their technology stack.
 
 ---
 
