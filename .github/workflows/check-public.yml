@@ -1,16 +1,38 @@
-# Files that become public (decisions, roadmap ideas) are checked for placeholders and internal details.
-name: Check public files
+# Checks on every pull request: public files hold nothing private, and the site builds, has no broken
+# links (starlight-links-validator runs inside the build) and passes an accessibility check.
+name: Checks
 
 on:
   pull_request:
-    paths: ["decisions/**", "roadmap-import/**", ".github/scripts/check-public.sh"]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: .github/scripts/check-public.sh decisions roadmap-import
+      - run: .github/scripts/check-public.sh decisions roadmap-import docs
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "1"
+      - name: Build (type check, build, link check)
+        run: bun run build
+      - name: Accessibility check (WCAG 2 AA)
+        run: |
+          bunx astro preview --port 4321 &
+          bunx wait-on http://localhost:4321/ --timeout 30000
+          PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome)" bunx pa11y-ci

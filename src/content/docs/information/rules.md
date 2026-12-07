@@ -1,6 +1,6 @@
 ---
 title: "Rules"
-description: ""
+description: "The rules that apply on the King of Gores game servers and on Discord, and the punishments for breaking them."
 prev: false
 next: false
 sidebar:

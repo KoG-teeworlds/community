@@ -1,6 +1,6 @@
 # Rework plan for community.kog.tw
 
-Status: phase 1 (audit and retiring the governance pages) is in this pull request; phase 2 (modernizing) follows on the same branch.
+Status: phase 1 (audit, retiring the governance pages) and phase 2 (modernizing) are both in this pull request. The audit below describes the site before the rework; "Result" at the end describes what the pull request changes.
 Measured on 2026-12-07 against `main` plus the open roadmap, about and press kit pull request. Nothing here contains internal details.
 
 ## Purpose
@@ -30,16 +30,16 @@ Language: all pages are English unless noted. "Last change" is the last commit t
 | `/changelog/2026-11/` | Changelog: November 2026 | 2026-12-07 | 0 | current |
 | `/information/rules/` | Rules | 2025-03-11 | 3 | current (game and Discord rules; verified: no governance content) |
 | `/information/roles/` | Community Roles | 2025-03-12 | 5 | current (Tester, Moderator, Developer, applied for on Discord; no election, no vote) |
-| `/information/faq/` | FAQ | 2025-07-22 | 14 | unknown: about the KoG 2.0 account migration, needs an owner read |
-| `/information/registration/` | Registration and Migration | 2025-03-11 | 3 | unknown: same migration topic, may overlap kog.tw |
+| `/information/faq/` | FAQ | 2025-07-22 | 14 | partly website: kept the in-game and community answers, removed the account, migration and login sections |
+| `/information/registration/` | Registration and Migration | 2025-03-11 | 3 | duplicate of kog.tw content: retired |
 | `/guides/mapping/` | Mapping | 2026-02-21 | 2 | current |
 | `/projects/overview/` | Overview | 2024-11-12 | 0 | outdated: one project listed (governance wording removed) |
-| `/agreements/terms-of-service/` | Terms of Service | 2025-03-09 | 0 | unknown: legal text, owner decision; overlaps kog.tw |
+| `/agreements/terms-of-service/` | Terms of Service | 2025-03-09 | 0 | belongs to kog.tw: retired |
 | `/agreements/code-of-conduct/` | Code of Conduct | 2025-03-09 | 0 | governance wording removed (see below) |
 | `/agreements/privacy/` | Privacy Policy | 2025-03-09 | 0 | **empty page** (title only) |
 | `/blog/` and 3 release posts | 2024.11.2, 2025.11.3, 2025.11.4.beta1 | 2025-07-22 | 0 | current history |
 | `/blog/community-documentation/` | Community documentation | 2025-07-22 | 0 | governance: retired |
-| `/ru/...` | rules, roles, FAQ, registration, mapping (Russian) | 2025-03 to 2025-07 | n/a | real translations, possibly behind the English text (not compared) |
+| `/ru/...` | rules, roles, FAQ, registration, mapping (Russian) | 2025-03 to 2025-07 | n/a | real translations, possibly behind the English text (not compared); kept with a "not maintained" banner |
 | `/ru/` and `/tr/` home | Welcome | 2024-11-13 | n/a | governance and lorem ipsum: removed, English home is the fallback |
 | `/tr/...` | none besides the home | | | Turkish has no real page; every page falls back to English |
 
@@ -127,6 +127,8 @@ Missing: CODEOWNERS, pull request template, dependabot configuration, a README s
 | `/community/voting/` | same | `/community/decisions/` |
 | `/blog/community-documentation/` | announced the three pages above | `/blog/` |
 | `/ru/` and `/tr/` home | governance cards and lorem ipsum | the English home is shown as the fallback |
+| `/agreements/terms-of-service/` | belongs to the website | `/community/about/` (switch to the website's terms page once it is live there) |
+| `/information/registration/` and `/ru/information/registration/` | belongs to the website | `/community/about/` |
 | old `/changelog/` page (the GitHub milestone view) | replaced by the real changelog | same URL, now the changelog |
 
 Redirects are Astro `redirects` (static HTML with a meta refresh and a canonical link). The history of every removed file stays in git.
@@ -144,12 +146,38 @@ Five groups, flat, at most one level:
 
 Home links to Discord, the website, GitHub, Changelog, Decisions, Roadmap, About, Press kit and Rules.
 
-## Phase 2 scope
+## How it is published
 
-Upgrade Astro and Starlight and the tooling; remove unused dependencies; theme from the kog.tw brand tokens with self-hosted Saira fonts;
-landing page; five-group sidebar; SEO basics (descriptions, Open Graph image, robots, structured data); a build workflow with a link check,
-`check-public.sh` and an accessibility check; README, CODEOWNERS, templates, dependabot.
+Known: the live site is served through Cloudflare (response headers). The repository has GitHub Pages switched on in "workflow" mode, but no
+workflow file builds or deploys it. Nothing in this pull request deploys anything; the new workflow only builds and checks.
+The owner must confirm which of the two publishes the site, and that the other is off. The host name and DNS are untouched.
+
+## Result of the rework
+
+| | Before | After |
+| --- | --- | --- |
+| astro | 5.12.3 | 7.4.14 |
+| @astrojs/starlight | 0.35.0 | 0.43.2 |
+| starlight-blog | 0.24.0 | 0.31.0 |
+| typescript | 5.8.3 | 6.x (astro check does not support 7 yet) |
+| sharp | 0.33.5 | 0.35.6 |
+| removed | | rehype-katex, remark-math, lightningcss, terser, astro-embed, tailwind config |
+| added (dev) | | starlight-links-validator, pa11y-ci |
+
+- Theme: kog.tw tokens (orange `#eb5c2b`, near-black page, warm off-white text), Saira and Saira Condensed served from `public/fonts/` with
+  `font-display: swap` and a preload of the primary file; dark and light. Saira has no Cyrillic, so Russian text uses the system font.
+- Landing page with the nine places to go; four sidebar groups (Start, Play, Project, Press and legal) plus the blog link.
+- SEO: descriptions on every page, canonical and hreflang from Starlight, Open Graph and Twitter image (`public/og.png`, made from `scripts/og.html`),
+  `robots.txt`, sitemap, JSON-LD Organization on the home page.
+- Privacy: no request leaves the site (checked on the built output: 0 external script, style, font, image or fetch URLs); no cookies.
+  The two old YouTube embeds in blog posts are now plain links, because the embed loaded a thumbnail from YouTube on page view. The one post with
+  formulas now shows them as code blocks instead of unstyled KaTeX.
+- CI (`.github/workflows/check-public.yml`, renamed in spirit "Checks"): public-file check; build with type check and link check; accessibility check (pa11y-ci, WCAG 2 AA) of eight pages.
+- Repository: README, CODEOWNERS, pull request template, page-change issue form, dependabot (weekly, grouped).
+- Not changed: language set (ru and tr fall back to English with Starlight's notice; Russian pages carry a banner), hostname, DNS.
+
+Measured locally (Lighthouse 13, mobile profile, built site on localhost, not the live site): see the pull request description.
 
 ## Questions for the owner
 
-See the pull request description.
+See the pull request description and `docs/review/CHECKLIST.md`.

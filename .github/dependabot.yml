@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*", "starlight-*", "astro-embed"]
+      tooling:
+        patterns: ["*"]
+        exclude-patterns: ["astro", "@astrojs/*", "starlight-*", "astro-embed"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

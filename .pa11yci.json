@@ -1,0 +1,22 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "timeout": 30000,
+    "chromeLaunchConfig": {
+      "args": [
+        "--no-sandbox"
+      ]
+    },
+    "hideElements": "#starlight__search"
+  },
+  "urls": [
+    "http://localhost:4321/",
+    "http://localhost:4321/changelog/",
+    "http://localhost:4321/community/about/",
+    "http://localhost:4321/community/decisions/",
+    "http://localhost:4321/community/roadmap/",
+    "http://localhost:4321/community/press-kit/",
+    "http://localhost:4321/information/rules/",
+    "http://localhost:4321/information/roles/"
+  ]
+}

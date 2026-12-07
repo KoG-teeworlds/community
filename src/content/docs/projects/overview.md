@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-description: ""
+description: "Community projects of King of Gores, with their goals, status and repositories."
 ---
 
 Below is a list of key community projects, with brief descriptions of their goals and their technology stack.

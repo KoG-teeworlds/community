@@ -1,6 +1,6 @@
 ---
 title: "Code of Conduct"
-description: ""
+description: "The King of Gores Code of Conduct: expected behavior, reporting, enforcement and appeals."
 ---
 
 ## Introduction

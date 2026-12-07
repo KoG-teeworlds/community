@@ -1,15 +1,44 @@
 ---
-title: Welcome
-description: "The King of Gores community: rules, guides, the changelog, decisions and the roadmap."
+title: King of Gores Community
+description: "The King of Gores community: rules, guides, the changelog, decisions and the roadmap, in the open on GitHub."
 template: splash
 hero:
-  tagline: Everything about the King of Gores community, the project and its history, in the open on GitHub.
+  title: King of Gores Community
+  tagline: Everything about the King of Gores community, the project and its history, in the open on GitHub. The game and the leaderboards are on kog.tw.
+  image:
+    dark: ../../assets/brand/logo_light.svg
+    light: ../../assets/brand/logo_dark.svg
+    alt: King of Gores logo
   actions:
-    - text: About King of Gores
-      link: community/about/
-      icon: right-arrow
+    - text: Join the Discord
+      link: https://discord.kog.tw
+      icon: external
       variant: primary
-    - text: Rules
-      link: information/rules/
+    - text: Play on kog.tw
+      link: https://kog.tw
+      icon: external
       variant: secondary
+head:
+  - tag: script
+    attrs:
+      type: application/ld+json
+    content: |
+      {"@context":"https://schema.org","@type":"Organization","name":"King of Gores","alternateName":"KoG","url":"https://community.kog.tw/","logo":"https://community.kog.tw/tee_light.svg","sameAs":["https://kog.tw","https://discord.kog.tw","https://github.com/KoG-teeworlds"]}
 ---
+
+King of Gores (KoG) is the Teeworlds gores community. The game servers, the website and this site are open to the
+community, and most of the work happens on [GitHub](https://github.com/KoG-teeworlds).
+
+## Where to go
+
+<ul class="kog-go">
+  <li><a href="https://discord.kog.tw"><strong>Discord</strong><span>Talk to players and the team, get help, apply for a role.</span></a></li>
+  <li><a href="https://kog.tw"><strong>Website</strong><span>Play, leaderboards, maps and your account.</span></a></li>
+  <li><a href="https://github.com/KoG-teeworlds"><strong>GitHub</strong><span>The source code and this site, in the open.</span></a></li>
+  <li><a href="/information/rules/"><strong>Rules</strong><span>What applies on the servers and on Discord.</span></a></li>
+  <li><a href="/changelog/"><strong>Changelog</strong><span>What changed for players, newest first.</span></a></li>
+  <li><a href="/community/decisions/"><strong>Decisions</strong><span>Decisions that affect players, written down.</span></a></li>
+  <li><a href="/community/roadmap/"><strong>Roadmap</strong><span>Ideas for what could come next. Not promises.</span></a></li>
+  <li><a href="/community/about/"><strong>About</strong><span>What King of Gores is and where to find us.</span></a></li>
+  <li><a href="/community/press-kit/"><strong>Press kit</strong><span>Logos and facts for writing about us.</span></a></li>
+</ul>

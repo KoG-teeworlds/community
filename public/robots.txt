@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://community.kog.tw/sitemap-index.xml
