@@ -148,7 +148,7 @@ Home links to Discord, the website, GitHub, Changelog, Decisions, Roadmap, About
 
 ## How it is published
 
-Known: the live site is served through Cloudflare (response headers). The repository has GitHub Pages switched on in "workflow" mode, but no
+Known: the live site is served through Cloudflare (response headers), and every pull request shows a "Cloudflare Pages" status, so the site is most likely built and published by the Cloudflare Pages Git integration. The repository has GitHub Pages switched on in "workflow" mode, but no
 workflow file builds or deploys it. Nothing in this pull request deploys anything; the new workflow only builds and checks.
 The owner must confirm which of the two publishes the site, and that the other is off. The host name and DNS are untouched.
 
