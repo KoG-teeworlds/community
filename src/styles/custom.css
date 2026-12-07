@@ -40,6 +40,7 @@
   --sl-color-accent: #c8431a;
   --sl-color-accent-high: #a8340f;
   --sl-color-text-accent: #b03610;
+  --sl-color-bg-inline-code: #eceae5;
 }
 
 /* Text on the orange fill is the page's dark in both modes. */
