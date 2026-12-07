@@ -16,12 +16,7 @@ work happens in the open on [GitHub](https://github.com/KoG-teeworlds).
 
 ## How decisions are made
 
-The structure of the community, its roles and its voting process are described in
-[Governance](/community/governance/), the [Project Charter](/community/project_charter/) and [Voting](/community/voting/).
-
-Every decision that affects players is written down as a short dated entry in the
-[decisions folder](/community/decisions/), added by a reviewed change. Nothing is decided in a way that cannot be looked up
-later. Ideas for what could come next are on the [Roadmap](/community/roadmap/).
+Decisions that affect players are written down as short dated entries in the [decisions folder](/community/decisions/), added by a reviewed change. Ideas for what could come next are on the [Roadmap](/community/roadmap/).
 
 ## Rules and roles
 

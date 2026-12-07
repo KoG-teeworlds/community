@@ -8,9 +8,7 @@ sidebar:
 
 This page was on kog.tw until December 2026. The old address, kog.tw/roadmap, leads here.
 
-**Everything below is an idea, not a plan. It has no date and no promise.** An idea becomes a decision only when it is
-discussed in the open and then recorded; until then it may change or never happen. See [Decisions](/community/decisions/) for
-how that works and for what has been decided.
+**Everything below is an idea, not a plan. It has no date and no promise.** Ideas are discussed openly on GitHub. An idea becomes a decision when it is written down in the [decisions folder](/community/decisions/); until then it may change or never happen.
 
 ## Ideas we would like to hear about
 
