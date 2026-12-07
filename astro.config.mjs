@@ -7,6 +7,7 @@ import starlightLinksValidator from "starlight-links-validator";
 // https://astro.build/config
 export default defineConfig({
   site: "https://community.kog.tw",
+  base: "/",
   redirects: {
     "/community/governance": "/community/about/",
     "/community/project_charter": "/community/about/",

@@ -21,5 +21,5 @@ Decide:
 1. Merge order: #68 first, then #69 (it is stacked on #68; GitHub retargets it to `main` when #68 merges).
 2. Terms and Registration redirect to About for now. `/tos`, `/privacy` and `/auth/login` exist in the website's source, but returned 404 on the live
    kog.tw when I checked, so I did not point at them. Change the redirects in `astro.config.mjs` when they are live.
-3. What publishes the site (Cloudflare or GitHub Pages)? See `docs/REWORK-PLAN.md`.
+3. Publishing: today Cloudflare Pages serves the site (DNS `community.kog.tw` is a proxied CNAME to `community-anz.pages.dev`); GitHub Pages is set to "workflow" but had no workflow. This pull request adds the GitHub Pages deploy (main only, built once) and `public/CNAME`, but does not touch DNS. Switching is three steps in the infra repository, in order, listed in `docs/REWORK-PLAN.md` ("How it is published"). Do you want the switch?
 4. Russian pages are kept with a "not maintained" banner. Turkish has no pages.

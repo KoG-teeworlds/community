@@ -148,9 +148,21 @@ Home links to Discord, the website, GitHub, Changelog, Decisions, Roadmap, About
 
 ## How it is published
 
-Known: the live site is served through Cloudflare (response headers), and every pull request shows a "Cloudflare Pages" status, so the site is most likely built and published by the Cloudflare Pages Git integration. The repository has GitHub Pages switched on in "workflow" mode, but no
-workflow file builds or deploys it. Nothing in this pull request deploys anything; the new workflow only builds and checks.
-The owner must confirm which of the two publishes the site, and that the other is off. The host name and DNS are untouched.
+Known today:
+
+- DNS (the organisation's zone file) points `community.kog.tw` to `community-anz.pages.dev`, proxied: the live site is served by **Cloudflare Pages**
+  (project "community", built by its Git integration; every pull request shows a "Cloudflare Pages" status).
+- The repository's GitHub Pages setting is "workflow" with no custom domain, and until now there was no workflow file, so GitHub Pages published nothing.
+
+This pull request adds the GitHub Pages deploy to the existing workflow (`.github/workflows/check-public.yml`): the site is built once in the `build` job, checked,
+and the same artifact is deployed by the `deploy` job on a push to `main` only (`pages: write` and `id-token: write` on that job only; actions pinned by commit; one `pages` concurrency group).
+`public/CNAME` puts `community.kog.tw` in the published output; `site` is `https://community.kog.tw` and `base` is `/`, so links, sitemap and canonical URLs are the same everywhere.
+It does not change DNS: until the DNS record changes, visitors keep getting the Cloudflare Pages build.
+
+Cutover, in this order (infra repository): 1. merge this and let the deploy run (the site is then at kog-teeworlds.github.io/community and redirects to the custom domain once it is set);
+2. declare the Pages settings (custom domain `community.kog.tw`, HTTPS enforced, source "workflow") in `org/repo_settings.yaml`; 3. change the `CNAME community.kog.tw` record in
+`cloudflare/zone/dns.yaml` from `community-anz.pages.dev` to `kog-teeworlds.github.io`, DNS only (`proxied` removed, as for `client.kog.tw`), so GitHub can issue and enforce its own certificate;
+4. retire the Cloudflare Pages project afterwards.
 
 ## Result of the rework
 
