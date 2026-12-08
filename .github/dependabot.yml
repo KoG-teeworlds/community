@@ -1,0 +1,18 @@
+# Put this file at .github/dependabot.yml of a repository of the organisation (scripts/propagate_template.py dependabot; a repository that has
+# its own file is left alone). It keeps the GitHub Actions of the workflows current: they are pinned to a full commit, which a person cannot
+# keep up with by hand. One pull request a week with every update in it, the tag as a comment after the commit (`@<sha> # v4.1.0`).
+# Add the package ecosystems of the repository below (cargo, npm, pip, composer, docker, gomod): the same block with another package-ecosystem.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # a release stays a week in the world before it is proposed: a poisoned release is usually found and pulled within days
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
