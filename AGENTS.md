@@ -1,6 +1,6 @@
 # community: how to work here
 
-The public King of Gores community site and governance repository (community.kog.tw): an Astro Starlight site (MDX, Bun) with the rules, terms, privacy text, guides, blog and changelog in English, Russian and Turkish, plus the decisions record, roadmap idea drafts and the community bug report form. Used by players and the community. Last push 2026-12-02.
+The public King of Gores community site and decisions record (community.kog.tw): an Astro Starlight site (MDX, Bun) with the rules, terms, privacy text, guides, blog and changelog in English, Russian and Turkish, plus the decisions record, roadmap idea drafts and the community bug report form. Used by players and the community. Last push 2026-12-02.
 
 This file is for people and agents who change this repository. The way work is tracked and claimed is the same
 for every repository of the organisation: [docs/WORKING-WITH-AGENTS.md](https://github.com/KoG-teeworlds/infra-github/blob/main/docs/WORKING-WITH-AGENTS.md)

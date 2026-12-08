@@ -1,0 +1,17 @@
+name: Fix or improve a page
+description: Something on community.kog.tw is wrong, outdated or missing.
+labels: ["docs"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page, for example https://community.kog.tw/information/rules/
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+    validations:
+      required: true

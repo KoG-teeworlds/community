@@ -5,8 +5,8 @@ description: Where decisions that affect players are recorded.
 
 A decision that affects players is a short, dated file in the
 [decisions folder](https://github.com/KoG-teeworlds/community/tree/main/decisions) of the community repository. It is
-added by a pull request: the review is the discussion, the merge is the approval and the git history is the record, so who
-changed what and when is always on record. A decision is never edited afterwards except its status.
+added by a pull request. A decision is added by a pull request that a maintainer reviews and merges. The git history is the
+record, so who changed what and when is always on record. A decision is never edited afterwards except its status.
 
 Proposals start as a KoG Enhancement Proposal (KEP) in the
 [Discussions](https://github.com/KoG-teeworlds/community/discussions). When one is accepted, the decision is worded

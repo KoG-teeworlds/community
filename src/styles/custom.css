@@ -1,36 +1,112 @@
-/* Dark mode colors. */
+/* KoG brand tokens, taken from kog.tw: one flat orange, a warm off-white, a near-black page.
+   Orange is used as a fill (buttons, rules); as text it is lightened on dark and darkened on light to keep 4.5:1. */
 :root {
-  --sl-color-accent-low: #242424;
-  --sl-color-accent: #6a6a6a;
-  --sl-color-accent-high: #c8c8c8;
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #eeeeee;
-  --sl-color-gray-2: #c2c2c2;
-  --sl-color-gray-3: #8b8b8b;
-  --sl-color-gray-4: #585858;
-  --sl-color-gray-5: #383838;
-  --sl-color-gray-6: #272727;
-  --sl-color-black: #181818;
-  --sl-content-width: 90%;
+  --kog-brand: #eb5c2b;
+  --kog-on-brand: #0d0d10;
+  --sl-font: "Saira", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sl-font-system: var(--sl-font);
+  --kog-display: "Saira Condensed", "Saira", ui-sans-serif, system-ui, sans-serif;
+  --sl-content-width: 46rem;
   --sl-text-5xl: 3.5rem;
+
+  /* Dark (default) */
+  --sl-color-white: #f1f0ec;
+  --sl-color-gray-1: #e2e1dd;
+  --sl-color-gray-2: #c3c2c0;
+  --sl-color-gray-3: #9a9aa4;
+  --sl-color-gray-4: #6c6c76;
+  --sl-color-gray-5: #272730;
+  --sl-color-gray-6: #1b1b21;
+  --sl-color-gray-7: #121216;
+  --sl-color-black: #0d0d10;
+  --sl-color-accent-low: #3a1d12;
+  --sl-color-accent: #eb5c2b;
+  --sl-color-accent-high: #ed784f;
+  --sl-color-text-accent: #ed784f;
+  --sl-color-bg-inline-code: #1b1b21;
 }
 
-/* Light mode colors. */
 :root[data-theme="light"] {
-  --sl-color-accent-low: #d7d7d7;
-  --sl-color-accent: #6b6b6b;
-  --sl-color-accent-high: #323232;
-  --sl-color-white: #181818;
-  --sl-color-gray-1: #272727;
-  --sl-color-gray-2: #383838;
-  --sl-color-gray-3: #585858;
-  --sl-color-gray-4: #8b8b8b;
-  --sl-color-gray-5: #c2c2c2;
-  --sl-color-gray-6: #eeeeee;
-  --sl-color-gray-7: #f6f6f6;
+  --sl-color-white: #0d0d10;
+  --sl-color-gray-1: #1b1b21;
+  --sl-color-gray-2: #34343c;
+  --sl-color-gray-3: #55555f;
+  --sl-color-gray-4: #7b7b86;
+  --sl-color-gray-5: #d6d5d1;
+  --sl-color-gray-6: #eceae5;
+  --sl-color-gray-7: #f6f5f1;
   --sl-color-black: #ffffff;
-  --sl-content-width: 90%;
-  --sl-text-5xl: 3.5rem;
+  --sl-color-accent-low: #fbdccf;
+  --sl-color-accent: #c8431a;
+  --sl-color-accent-high: #a8340f;
+  --sl-color-text-accent: #b03610;
+  --sl-color-bg-inline-code: #eceae5;
+}
+
+/* Text on the orange fill is the page's dark in both modes. */
+.sl-link-button.primary,
+.sl-link-button.primary:hover {
+  color: var(--kog-on-brand);
+  background-color: var(--kog-brand);
+  border-color: var(--kog-brand);
+}
+.sl-link-button.primary:hover {
+  filter: brightness(1.08);
+}
+
+h1,
+h2,
+h3,
+.site-title,
+.hero h1 {
+  font-family: var(--kog-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+h1,
+.hero h1 {
+  text-transform: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sl-color-text-accent);
+  outline-offset: 2px;
+}
+
+/* Landing page: where to go. */
+.kog-go {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-block: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.kog-go li {
+  margin: 0;
+}
+.kog-go a {
+  display: block;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.35rem;
+  background: var(--sl-color-gray-7);
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+.kog-go a:hover {
+  border-color: var(--sl-color-accent);
+}
+.kog-go strong {
+  display: block;
+  font-family: var(--kog-display);
+  font-size: 1.35rem;
+  color: var(--sl-color-text-accent);
+}
+.kog-go span {
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
 }
 
 html {

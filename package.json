@@ -10,20 +10,19 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/starlight": "0.35.0",
-    "astro": "^5.12.2",
-    "astro-embed": "^0.9.0",
-    "lightningcss": "^1.30.1",
-    "rehype-katex": "^7.0.1",
-    "remark-math": "^6.0.0",
-    "sharp": "^0.33.5",
-    "starlight-blog": "0.24.0",
-    "terser": "^5.43.1",
-    "typescript": "^5.8.3"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6",
+    "starlight-blog": "^0.31.0",
+    "typescript": "^6"
   },
   "trustedDependencies": [
     "esbuild",
     "sharp"
-  ]
+  ],
+  "devDependencies": {
+    "pa11y-ci": "^5.0.0",
+    "starlight-links-validator": "^0.27.1"
+  }
 }

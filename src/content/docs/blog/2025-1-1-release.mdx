@@ -15,45 +15,45 @@ import { Card, Icon, Aside, Badge } from '@astrojs/starlight/components';
 The MapEvent Probability Matrix explains how likely it is that a player finish will trigger a Custom Random Map Event.
 Every finish counts as a roll, the probability is calculated based on the level of the map and the difficulty of the event. The probability is calculated by the following formula:
 
-$$
+```text
 \text{max\_levels} = 16 \\
 \text{max\_length} = 9 \\
 \text{level\_weight} = 0.6 \, (60\%) \\
 \text{length\_weight} = 0.4 \, (40\%) \\
 \text{matrix}[\text{length}][\text{level}] \, \text{retrieved from the table}
-$$
+```
 
 **Probability Formula:**
 
-$$
+```text
 \text{probability} = \left( \frac{\text{level}}{\text{max\_levels}} \cdot \text{level\_weight} \right)
 + \left( \frac{\text{length}}{\text{max\_length}} \cdot \text{length\_weight} \right)
 \cdot \text{matrix}[\text{length}][\text{level}]
-$$
+```
 
 **Example Calculations:**
 
 1. **Extreme 3+ on a WTF map:**
 
-$$
+```text
 \text{level} = 16, \, \text{length} = 9, \, \text{matrix}[9][16] = 0.0914 \\
 \text{probability} = \left( \frac{\text{16}}{\text{16}} \cdot \text{0.6} \right)
 + \left( \frac{\text{9}}{\text{9}} \cdot \text{0.4} \right)
 \cdot 0.0914 \\
 = 1 \cdot 0.6 + 1 \cdot 0.4 \cdot 0.0914 \\
 = 0.6 + 0.03656 = 0.63656 \cdot 100 = 63.66\%
-$$
+```
 
 2. **Easy 1 on a XXS map:**
 
-$$
+```text
 \text{level} = 1, \, \text{length} = 1, \, \text{matrix}[1][1] = 0.0198 \\
 \text{probability} = \left( \frac{\text{1}}{\text{16}} \cdot \text{0.6} \right)
 + \left( \frac{\text{1}}{\text{9}} \cdot \text{0.4} \right)
 \cdot 0.0198 \\
 = 0.0625 \cdot 0.6 + 0.1111 \cdot 0.4 \cdot 0.0198 \\
 = 0.0375 + 0.00087912 = 0.03838 \cdot 100 = 3.84\%
-$$
+```
 
 <details>
   <summary>Show Formula</summary>

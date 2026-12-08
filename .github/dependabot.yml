@@ -4,6 +4,16 @@
 # Add the package ecosystems of the repository below (cargo, npm, pip, composer, docker, gomod): the same block with another package-ecosystem.
 version: 2
 updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*", "starlight-*", "astro-embed"]
+      tooling:
+        patterns: ["*"]
+        exclude-patterns: ["astro", "@astrojs/*", "starlight-*", "astro-embed"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -1,6 +1,6 @@
 ---
 title: "Mapping"
-description: ""
+description: "The mapping rules for King of Gores maps: what a map needs to be accepted and released."
 sidebar:
   order: 2
 ---

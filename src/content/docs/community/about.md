@@ -1,6 +1,6 @@
 ---
 title: "About King of Gores"
-description: What King of Gores is, how decisions are made and recorded, and where to find us.
+description: What King of Gores is, where decisions are recorded, and where to find us.
 lastUpdated: 2026-12-07
 sidebar:
   order: 1
@@ -14,7 +14,7 @@ King of Gores (KoG) is the Teeworlds gores community: live leaderboards, every m
 the community. The game servers, the website, the maps and this site are open to the community, and most of the
 work happens in the open on [GitHub](https://github.com/KoG-teeworlds).
 
-## How decisions are made
+## Decisions
 
 Decisions that affect players are written down as short dated entries in the [decisions folder](/community/decisions/), added by a reviewed change. Ideas for what could come next are on the [Roadmap](/community/roadmap/).
 

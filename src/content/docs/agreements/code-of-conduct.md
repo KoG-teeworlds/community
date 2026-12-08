@@ -1,6 +1,6 @@
 ---
 title: "Code of Conduct"
-description: ""
+description: "The King of Gores Code of Conduct: expected behavior, reporting, enforcement and appeals."
 ---
 
 ## Introduction
@@ -34,7 +34,7 @@ Unacceptable behaviors include, but are not limited to:
 
 ## Reporting Violations
 
-If you witness or experience behavior that violates this Code of Conduct, please report it to the Code of Conduct Enforcement Committee at our discord. All reports will be handled with discretion and confidentiality.
+If you witness or experience behavior that violates this Code of Conduct, please report it to the moderators at our Discord. All reports will be handled with discretion and confidentiality.
 
 When reporting, please include:
 
@@ -45,18 +45,18 @@ When reporting, please include:
 
 ## Enforcement
 
-The Code of Conduct Enforcement Committee is responsible for investigating reports and determining appropriate actions. Responses to violations may include:
+The moderators are responsible for investigating reports and determining appropriate actions. Responses to violations may include:
 
 - **Warning**: A private or public warning to the offender.
 - **Temporary Ban**: Temporary removal from community spaces.
 - **Permanent Ban**: Permanent removal from all community spaces and activities.
 - **Reporting to Authorities**: If necessary, reporting to appropriate legal authorities.
 
-The Committee will inform the reporter of the outcome when appropriate.
+The moderators will inform the reporter of the outcome when appropriate.
 
 ## Appeals
 
-If you believe that a decision made by the Enforcement Committee is unjust, you may appeal by contacting the Governing Board at Discord. The appeal must include a detailed explanation of your concerns.
+If you believe that a decision made by the moderators is unjust, you may appeal through a ticket on our Discord. The appeal must include a detailed explanation of your concerns.
 
 ## Acknowledgments
 
@@ -64,7 +64,7 @@ This Code of Conduct is inspired by best practices from open-source communities 
 
 ## Modifications
 
-Any modifications to this Code of Conduct are made by a vote of the Governing Board as defined in the KoG Project Charter.
+Changes to this Code of Conduct are made by a reviewed change to the community repository, so every change is on record.
 
 ## Contact Information
 
