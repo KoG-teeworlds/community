@@ -1,0 +1,49 @@
+# Written from the request data of the platform team. A change is made in that data, not in this file.
+name: "Something that belongs to another project"
+description: "A problem in the KoG client, in DDNet itself or in another project. We tell you where it belongs."
+title: "[Elsewhere] "
+labels: ["type:elsewhere"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public: everyone on the internet can read what you write. Please do not write an e-mail address, a password, a token or anything private. A ban, an appeal or a problem with your account is private: use a ticket on the website instead.
+
+        Give the issue a short title above. How requests work, and what the statuses mean: [how requests work](https://github.com/KoG-teeworlds/community/blob/main/REQUESTS.md). Please be kind: [code of conduct](https://github.com/KoG-teeworlds/community/blob/main/CODE_OF_CONDUCT.md). Private matters: [bans, appeals and account problems](https://kog.tw/account/tickets).
+  - type: dropdown
+    id: project
+    attributes:
+      label: "Which project do you think it belongs to?"
+      options:
+        - "The KoG client"
+        - "DDNet itself"
+        - "The maps repository"
+        - "I do not know"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What do you want?"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "Why do you want it?"
+    validations:
+      required: true
+  - type: input
+    id: game_name
+    attributes:
+      label: "Your game name"
+      description: "Optional. Only if it helps us. This page is public."
+    validations:
+      required: false
+  - type: checkboxes
+    id: public
+    attributes:
+      label: "Before you send"
+      options:
+        - label: "I understand that this page is public and I did not write anything private."
+          required: true
