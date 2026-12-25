@@ -43,7 +43,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ secrets.CROSS_REPO_TOKEN }}
 
@@ -54,6 +54,8 @@ jobs:
 
       - name: Determine release configuration
         id: config
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
           release_type="${{ github.event.inputs.release_type }}"
           target_env="${{ github.event.inputs.target_environment }}"
@@ -81,7 +83,7 @@ jobs:
           fi
 
           # Create blog post filename
-          version="${{ github.event.inputs.version }}"
+          version="$INPUT_VERSION"
           clean_version=$(echo "$version" | sed 's/[^a-zA-Z0-9.-]//g')
           date=$(date +%Y-%m-%d)
           blog_filename="${date}-${blog_type}-${clean_version}.md"
@@ -401,6 +403,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
           VERSION: ${{ github.event.inputs.version }}
           TITLE: ${{ github.event.inputs.title }}
+          BLOG_FOLDER: ${{ github.event.inputs.blog_folder }}
         run: |
           blog_branch="${{ steps.blog_post.outputs.branch_created }}"
           blog_filename="${{ steps.config.outputs.blog_filename }}"
@@ -415,7 +418,7 @@ jobs:
           This PR adds the blog post for the **$VERSION** $blog_type and coordinates cross-repository deployments.
 
           ### 📝 Blog Post Details
-          - **File:** \`${{ github.event.inputs.blog_folder }}/$blog_filename\`
+          - **File:** \`$BLOG_FOLDER/$blog_filename\`
           - **Version:** \`$VERSION\`
           - **Environment:** \`$target_env\`
           - **Type:** \`$blog_type\`
@@ -467,6 +470,7 @@ jobs:
         env:
           VERSION: ${{ github.event.inputs.version }}
           TITLE: ${{ github.event.inputs.title }}
+          BLOG_FOLDER: ${{ github.event.inputs.blog_folder }}
         run: |
           blog_type="${{ steps.config.outputs.blog_type }}"
           icon="${{ steps.config.outputs.icon }}"
@@ -498,7 +502,7 @@ jobs:
           # Blog post details
           echo "## 📄 Blog Post Created" >> $GITHUB_STEP_SUMMARY
           echo "- **Branch:** [\`$blog_branch\`](https://github.com/${{ github.repository }}/tree/$blog_branch)" >> $GITHUB_STEP_SUMMARY
-          echo "- **File:** \`${{ github.event.inputs.blog_folder }}/${{ steps.config.outputs.blog_filename }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "- **File:** \`$BLOG_FOLDER/${{ steps.config.outputs.blog_filename }}\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
           # Cross-repo PRs
