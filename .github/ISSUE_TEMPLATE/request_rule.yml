@@ -1,0 +1,44 @@
+# Written from the request data of the platform team. A change is made in that data, not in this file.
+name: "Rule or moderation question"
+description: "A question about a rule, or about how moderation works in general. Not about your own case."
+title: "[Rule] "
+labels: ["type:rule"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public: everyone on the internet can read what you write. Please do not write an e-mail address, a password, a token or anything private. A ban, an appeal or a problem with your account is private: use a ticket on the website instead.
+
+        Give the issue a short title above. How requests work, and what the statuses mean: [how requests work](https://github.com/KoG-teeworlds/community/blob/main/REQUESTS.md). Please be kind: [code of conduct](https://github.com/KoG-teeworlds/community/blob/main/CODE_OF_CONDUCT.md). Private matters: [bans, appeals and account problems](https://kog.tw/account/tickets).
+  - type: input
+    id: rule
+    attributes:
+      label: "Which rule or page is it about?"
+    validations:
+      required: false
+  - type: textarea
+    id: what
+    attributes:
+      label: "What do you want?"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "Why do you want it?"
+    validations:
+      required: true
+  - type: input
+    id: game_name
+    attributes:
+      label: "Your game name"
+      description: "Optional. Only if it helps us. This page is public."
+    validations:
+      required: false
+  - type: checkboxes
+    id: public
+    attributes:
+      label: "Before you send"
+      options:
+        - label: "I understand that this page is public and I did not write anything private."
+          required: true
