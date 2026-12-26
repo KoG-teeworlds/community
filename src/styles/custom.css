@@ -47,3 +47,36 @@ html {
   display: inline !important;
   vertical-align: middle;
 }
+
+/* Press kit: the logo pair, each on the background it is made for. */
+.press-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.press-logos figure {
+  margin: 0;
+}
+.press-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+}
+.press-logo img {
+  margin: 0;
+}
+.press-logo-on-dark {
+  background: #1d1d1b;
+}
+.press-logo-on-light {
+  background: #ffffff;
+}
+.press-logos figcaption {
+  margin-top: 0.4rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
